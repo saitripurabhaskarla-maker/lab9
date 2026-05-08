@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factorial Program</title>
+
+    <style>
+        body {
+            background-color: #1f1a38;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h3>Enter a number:</h3>
+
+    <input type="number" id="num">
+
+    <br><br>
+
+    <button onclick="findFactorial()">Find Factorial</button>
+
+    <p id="output"></p>
+
+</div>
+
+<script>
+    function findFactorial() {
+        var n = document.getElementById("num").value;
+        var fact = 1;
+
+        if (n === "") {
+            document.getElementById("output").innerHTML = "Enter a number!";
+            return;
+        }
+
+        for (var i = 1; i <= n; i++) {
+            fact = fact * i;
+        }
+
+        document.getElementById("output").innerHTML =
+            "Factorial = " + fact;
+    }
+</script>
+
+</body>
+</html>

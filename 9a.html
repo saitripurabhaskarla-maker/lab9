@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Even Odd Factorial</title>
+
+    <style>
+        body {
+            background-color: #2e0e02;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h3>Enter a number:</h3>
+
+    <input type="number" id="num">
+
+    <br><br>
+
+    <button onclick="evenCheck()">Even</button>
+    <button onclick="oddCheck()">Odd</button>
+
+    <p id="output"></p>
+
+</div>
+
+<script>
+    function factorial(n) {
+        var fact = 1;
+        for (var i = 1; i <= n; i++) {
+            fact = fact * i;
+        }
+        return fact;
+    }
+
+    function evenCheck() {
+        var n = document.getElementById("num").value;
+
+        if (n === "") {
+            document.getElementById("output").innerHTML = "Enter a number!";
+            return;
+        }
+
+        var result = factorial(n);
+
+        if (n % 2 == 0) {
+            document.getElementById("output").innerHTML =
+                "Even Number<br>Factorial = " + result;
+        } else {
+            document.getElementById("output").innerHTML =
+                "This is not an Even number<br>Factorial = " + result;
+        }
+    }
+
+    function oddCheck() {
+        var n = document.getElementById("num").value;
+
+        if (n === "") {
+            document.getElementById("output").innerHTML = "Enter a number!";
+            return;
+        }
+
+        var result = factorial(n);
+
+        if (n % 2 != 0) {
+            document.getElementById("output").innerHTML =
+                "Odd Number<br>Factorial = " + result;
+        } else {
+            document.getElementById("output").innerHTML =
+                "This is not an Odd number<br>Factorial = " + result;
+        }
+    }
+</script>
+
+</body>
+</html>

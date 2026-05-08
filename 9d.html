@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Armstrong Number Checker</title>
+
+    <style>
+        body {
+            background-color: #775253;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h3>Enter a number:</h3>
+
+    <input type="number" id="num">
+
+    <br><br>
+
+    <button onclick="checkArmstrong()">Check</button>
+
+    <p id="output"></p>
+
+</div>
+
+<script>
+    function checkArmstrong() {
+        var n = document.getElementById("num").value;
+
+        if (n === "") {
+            document.getElementById("output").innerHTML = "Enter a number!";
+            return;
+        }
+
+        var temp = n;
+        var sum = 0;
+        var digits = n.length;
+
+        while (temp > 0) {
+            var digit = temp % 10;
+            sum = sum + Math.pow(digit, digits);
+            temp = parseInt(temp / 10);
+        }
+
+        if (sum == n) {
+            document.getElementById("output").innerHTML =
+                "It is an Armstrong Number";
+        } else {
+            document.getElementById("output").innerHTML =
+                "It is NOT an Armstrong Number";
+        }
+    }
+</script>
+
+</body>
+</html>

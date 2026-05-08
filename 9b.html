@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prime Number Checker</title>
+
+    <style>
+        body {
+            background-color:#1f1a38;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h3>Enter a number:</h3>
+
+    <input type="number" id="num">
+
+    <br><br>
+
+    <button onclick="checkPrime()">Prime</button>
+    <button onclick="checkNotPrime()">Not Prime</button>
+
+    <p id="output"></p>
+
+</div>
+
+<script>
+    function isPrime(n) {
+        if (n <= 1) return false;
+
+        for (var i = 2; i < n; i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function checkPrime() {
+        var n = document.getElementById("num").value;
+
+        if (n === "") {
+            document.getElementById("output").innerHTML = "Enter a number!";
+            return;
+        }
+
+        if (isPrime(n)) {
+            document.getElementById("output").innerHTML =
+                "It is a Prime Number";
+        } else {
+            document.getElementById("output").innerHTML =
+                "This is not a Prime Number";
+        }
+    }
+
+    function checkNotPrime() {
+        var n = document.getElementById("num").value;
+
+        if (n === "") {
+            document.getElementById("output").innerHTML = "Enter a number!";
+            return;
+        }
+
+        if (!isPrime(n)) {
+            document.getElementById("output").innerHTML =
+                "It is NOT a Prime Number";
+        } else {
+            document.getElementById("output").innerHTML =
+                "This is actually a Prime Number";
+        }
+    }
+</script>
+
+</body>
+</html>
